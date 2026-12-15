@@ -8,6 +8,7 @@ const initSqlJs = require("sql.js");
 const bcrypt = require("bcryptjs");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json({ limit: "20kb" }));
