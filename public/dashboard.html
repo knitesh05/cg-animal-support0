@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | CG Animal Support</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7f6;
+      color: #24332e;
+    }
+
+    .header {
+      background: #126b4d;
+      color: white;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header h2 { margin: 0; }
+
+    .header a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .welcome { margin-bottom: 22px; }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 12px #0000000c;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #126b4d;
+      border-bottom: 1px solid #e5ece8;
+      padding-bottom: 12px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .profile-item {
+      background: #f4f8f6;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-item strong {
+      display: block;
+      color: #64756d;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .profile-item span { font-weight: bold; }
+
+    .activity-item {
+      padding: 14px 4px;
+      border-bottom: 1px solid #edf0ee;
+    }
+
+    .activity-item:last-child { border-bottom: none; }
+
+    .muted { color: #718078; }
+
+    .logout-btn {
+      background: #c83c3c;
+      color: white;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .logout-btn:hover { background: #a92c2c; }
+
+    .message {
+      padding: 12px;
+      border-radius: 7px;
+      background: #fff4e5;
+      color: #80551c;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 16px; }
+      .header a { margin-left: 8px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <h2>CG Animal Support</h2>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="#" id="logoutLink">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <div class="welcome">
+      <h2>Welcome, <span id="welcomeName">User</span>!</h2>
+      <p class="muted">Manage your account and view your activity.</p>
+    </div>
+
+    <section class="card">
+      <h3>My Profile</h3>
+
+      <div class="profile-grid">
+        <div class="profile-item">
+          <strong>Full Name</strong>
+          <span id="fullName">Loading...</span>
+        </div>
+
+        <div class="profile-item">
+          <strong>Username</strong>
+          <span id="username">Loading...</span>
+        </div>
+
+        <div class="profile-item">
+          <strong>Email Address</strong>
+          <span id="email">Loading...</span>
+        </div>
+
+        <div class="profile-item">
+          <strong>Phone Number</strong>
+          <span id="phone">Loading...</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>My Activity History</h3>
+      <div id="activityHistory">
+        <p class="muted">Loading activity...</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </section>
+
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    async function loadDashboard() {
+      try {
+        const response = await fetch("/api/me");
+        const data = await response.json();
+
+        if (!response.ok || !data.user) {
+          window.location.href = "/auth.html";
+          return;
+        }
+
+        const user = data.user;
+
+        $("welcomeName").textContent = user.full_name || "User";
+        $("fullName").textContent = user.full_name || "Not available";
+        $("username").textContent = user.username || "Not available";
+        $("email").textContent = user.email || "Not available";
+        $("phone").textContent = user.phone || "Not available";
+
+        loadActivities();
+
+      } catch (error) {
+        $("activityHistory").innerHTML =
+          '<p class="message">Server connection failed. Please refresh the page.</p>';
+      }
+    }
+
+    async function loadActivities() {
+      try {
+        const response = await fetch("/api/my/activities");
+        const data = await response.json();
+
+        const container = $("activityHistory");
+        container.innerHTML = "";
+
+        const activities = Array.isArray(data)
+          ? data
+          : (data.activities || []);
+
+        if (!response.ok || activities.length === 0) {
+          container.innerHTML =
+            '<p class="muted">No activity found yet.</p>';
+          return;
+        }
+
+        activities.forEach((activity) => {
+          const item = document.createElement("div");
+          item.className = "activity-item";
+
+          const action = document.createElement("strong");
+          action.textContent =
+            activity.action || activity.activity || "Activity";
+
+          const date = document.createElement("p");
+          date.className = "muted";
+          date.textContent =
+            activity.created_at || activity.date || "";
+
+          item.appendChild(action);
+          item.appendChild(date);
+          container.appendChild(item);
+        });
+
+      } catch (error) {
+        $("activityHistory").innerHTML =
+          '<p class="message">Could not load activity history.</p>';
+      }
+    }
+
+    async function logout() {
+      try {
+        await fetch("/api/logout", { method: "POST" });
+      } catch (error) {
+        console.log("Logout request failed.");
+      }
+
+      window.location.href = "/auth.html";
+    }
+
+    $("logoutBtn").addEventListener("click", logout);
+    $("logoutLink").addEventListener("click", (event) => {
+      event.preventDefault();
+      logout();
+    });
+
+    loadDashboard();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | CG Animal Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>🐾 CG Animal Support</h1>
+    <p>Administration Dashboard</p>
+  </header>
+
+  <main class="section">
+    <section id="loginSection">
+      <h2>Admin Login</h2>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Admin Username" required>
+        <input type="password" id="password" placeholder="Admin Password" required>
+        <button class="main-btn" type="submit">Login</button>
+      </form>
+      <p id="loginMessage"></p>
+    </section>
+
+    <section id="dashboardSection" hidden>
+      <h2>Complaint Management</h2>
+      <button id="logoutBtn" class="main-btn">Logout</button>
+      <div id="complaintList"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

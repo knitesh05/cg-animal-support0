@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | CG Animal Support</title>
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none!important}
+.auth-box{max-width:430px;margin:45px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 5px 20px #0002}
+.auth-box input{width:100%;padding:13px;margin:9px 0;box-sizing:border-box}
+.auth-box button{padding:12px;width:100%;margin-top:10px;cursor:pointer}
+.auth-box .switch{background:none;border:0;color:#0878d1}
+#message{text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+<h1>🐾 CG Animal Support</h1>
+<p>Chhattisgarh Animal Welfare Portal</p>
+</header>
+
+<main class="auth-box">
+
+<section id="registerSection">
+<h2>Create Account</h2>
+<form id="registerForm">
+<input name="fullName" placeholder="Full Name" required maxlength="80">
+<input name="username" placeholder="Username (4-30 characters)" required minlength="4" maxlength="30">
+<input name="email" type="email" placeholder="Email Address" required>
+<input name="phone" type="tel" placeholder="Mobile Number" required>
+<input name="password" type="password" placeholder="Password (minimum 8 characters)" required minlength="8">
+<button class="main-btn" type="submit">Create Account</button>
+</form>
+<p id="registerMessage" role="status"></p>
+<button id="loginNow" class="main-btn" hidden type="button">Login Now</button>
+<p>Already registered? <button class="switch" id="showLogin" type="button">Login</button></p>
+</section>
+
+<section id="loginSection" hidden>
+<h2>User Login</h2>
+<form id="loginForm">
+<input name="username" id="loginUsername" placeholder="Username or Email" required>
+<input name="password" type="password" placeholder="Password" required>
+<button class="main-btn" type="submit">Login</button>
+</form>
+<p id="loginMessage" role="status"></p>
+<p>New user? <button class="switch" id="showRegister" type="button">Create Account</button></p>
+</section>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function showLogin(username=""){
+  $("registerSection").hidden=true;
+  $("loginSection").hidden=false;
+  $("loginUsername").value=username;
+  $("loginMessage").textContent="";
+}
+
+function showRegister(){
+  $("loginSection").hidden=true;
+  $("registerSection").hidden=false;
+}
+
+$("showLogin").onclick=()=>showLogin();
+$("showRegister").onclick=showRegister;
+$("loginNow").onclick=()=>showLogin("");
+
+$("registerForm").onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target;
+  const message=$("registerMessage");
+  message.textContent="Creating account...";
+
+  try{
+    const response=await fetch("/api/register",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    const result=await response.json();
+
+    if(!response.ok){
+      message.textContent=result.message||"Registration failed";
+      return;
+    }
+
+    message.textContent="Account created successfully!";
+    $("loginNow").hidden=false;
+    $("loginUsername").value=form.username.value;
+    form.reset();
+  }catch(error){
+    message.textContent="Server connection error.";
+  }
+};
+
+$("loginForm").onsubmit=async e=>{
+  e.preventDefault();
+  $("loginMessage").textContent="Please wait...";
+
+  try{
+    const response=await fetch("/api/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(Object.fromEntries(new FormData(e.target)))
+    });
+    const result=await response.json();
+
+    if(!response.ok){
+      $("loginMessage").textContent=result.message||"Login failed";
+      return;
+    }
+
+    location.href="/";
+  }catch(error){
+    $("loginMessage").textContent="Server connection error.";
+  }
+};
+
+fetch("/api/me").then(r=>{
+  if(r.ok) location.href="/dashboard.html";
+}).catch(()=>{});
+</script>
+</body>
+</html>

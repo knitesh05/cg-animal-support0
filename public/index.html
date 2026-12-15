@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CG Animal Support | Chhattisgarh</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #26352e;
+      background: #f6f9f7;
+    }
+
+    a { text-decoration: none; }
+
+    .topbar {
+      background: #105b42;
+      color: white;
+      padding: 12px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand { font-size: 23px; font-weight: bold; }
+
+    .nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      font-size: 14px;
+    }
+
+    .nav a:hover { color: #b9f2d5; }
+
+    .login-btn {
+      background: white;
+      color: #105b42 !important;
+      padding: 10px 17px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .logout-btn {
+      background: #c83c3c;
+      color: white !important;
+      padding: 10px 17px;
+      border-radius: 6px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #105b42, #21845d);
+      color: white;
+      padding: 85px 8%;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 40px; margin: 0 0 18px; }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: white;
+      color: #105b42;
+      padding: 13px 24px;
+      border-radius: 7px;
+      font-weight: bold;
+      margin: 5px;
+    }
+
+    .hero-btn.secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid white;
+    }
+
+    .section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    .section-heading { text-align: center; margin-bottom: 35px; }
+
+    .section-heading h2 {
+      color: #105b42;
+      font-size: 29px;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p { color: #6b7972; line-height: 1.6; }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px #0000000b;
+      border: 1px solid #e7eee9;
+      transition: 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px #00000012;
+    }
+
+    .service-icon { font-size: 35px; margin-bottom: 15px; }
+
+    .service-card h3 { color: #105b42; margin: 0 0 12px; }
+
+    .service-card p {
+      color: #65736b;
+      line-height: 1.6;
+      min-height: 75px;
+    }
+
+    .service-link {
+      display: inline-block;
+      margin-top: 10px;
+      background: #105b42;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .about {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      line-height: 1.8;
+      color: #58675f;
+      box-shadow: 0 3px 14px #00000009;
+    }
+
+    .about h2 { color: #105b42; }
+
+    .contact-box {
+      text-align: center;
+      background: #eaf5ef;
+      padding: 30px;
+      border-radius: 12px;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: #103e30;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      line-height: 1.8;
+    }
+
+    footer a { color: #b9f2d5; margin: 0 8px; }
+
+    @media(max-width: 650px) {
+      .topbar { justify-content: center; text-align: center; }
+      .nav { justify-content: center; gap: 13px; }
+      .hero { padding: 60px 20px; }
+      .hero h1 { font-size: 30px; }
+      .section-heading h2 { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">🐾 CG Animal Support</div>
+
+  <nav class="nav">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+
+    <a href="/auth.html" class="login-btn" id="loginNav">
+      Login / Register
+    </a>
+
+    <a href="/dashboard.html" id="dashboardNav" hidden>
+      Dashboard
+    </a>
+
+    <button class="logout-btn" id="logoutNav" hidden>
+      Logout
+    </button>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <h1>Welcome to CG Animal Support</h1>
+
+    <p>
+      A digital information platform to help people access
+      important animal welfare and government services
+      available in Chhattisgarh.
+    </p>
+
+    <a href="#services" class="hero-btn">Explore Services</a>
+
+    <a href="/auth.html" class="hero-btn secondary" id="createAccountBtn">
+      Create Account
+    </a>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-heading">
+      <h2>Government Services</h2>
+      <p>
+        Access important Chhattisgarh government service portals
+        from one place.
+      </p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🏛️</div>
+        <h3>NIDAAN Portal</h3>
+        <p>Visit the Chhattisgarh NIDAAN portal for its available public services.</p>
+        <a class="service-link"
+           href="https://nidaan.cg.gov.in/website/"
+           target="_blank" rel="noopener"
+           data-service="NIDAAN">Visit Portal →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🐄</div>
+        <h3>Animal Husbandry Department</h3>
+        <p>Access the Chhattisgarh Animal Husbandry Department website.</p>
+        <a class="service-link"
+           href="https://agriportal.cg.nic.in/ahd/ahdEn/default.aspx"
+           target="_blank" rel="noopener"
+           data-service="AHD Department">Visit Portal →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📞</div>
+        <h3>CM Helpline</h3>
+        <p>Visit the official Chhattisgarh CM Helpline portal for available public services.</p>
+        <a class="service-link"
+           href="https://cmhelpline.cg.gov.in/Home/"
+           target="_blank" rel="noopener"
+           data-service="CM Helpline">Visit Portal →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🐾</div>
+        <h3>Chhattisgarh Gau Seva Aayog</h3>
+        <p>Visit the Chhattisgarh Gau Seva Aayog website for related information.</p>
+        <a class="service-link"
+           href="https://cgrajyagausevaaayog.com/"
+           target="_blank" rel="noopener"
+           data-service="Gauseva Aayog">Visit Portal →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="about">
+
+  <div class="section-heading">
+    <h2>About CG Animal Support</h2>
+    <p>
+      Connecting people with animal welfare information
+      and important government services in Chhattisgarh.
+    </p>
+  </div>
+
+  <div class="about">
+
+    <h2>🐾 Who We Are</h2>
+
+    <p>
+      CG Animal Support is an independent digital information
+      platform developed to make animal welfare information,
+      veterinary department resources and important government
+      service portals easier to access for people across
+      Chhattisgarh.
+    </p>
+
+    <p>
+      Our aim is to provide a simple and organized platform
+      where citizens can find useful information and reach
+      relevant official government websites without having
+      to search across multiple sources.
+    </p>
+
+    <h2>🎯 Our Mission</h2>
+
+    <p>
+      Our mission is to improve access to animal-related
+      information and public service resources by bringing
+      useful links, department contacts and support information
+      together in one place.
+    </p>
+
+    <h2>🌱 Our Vision</h2>
+
+    <p>
+      We aim to make animal welfare information more accessible
+      to citizens, encourage awareness about animal care and
+      support easier access to relevant public resources
+      throughout Chhattisgarh.
+    </p>
+
+    <h2>💚 What We Provide</h2>
+
+    <ul>
+      <li>
+        <strong>Government Portal Directory:</strong>
+        Quick access to NIDAAN, Animal Husbandry Department,
+        CM Helpline and Gau Seva Aayog websites.
+      </li>
+
+      <li>
+        <strong>Contact Information:</strong>
+        Published helpline numbers, department contact details
+        and email information.
+      </li>
+
+      <li>
+        <strong>User Account:</strong>
+        Registration and secure login for registered users.
+      </li>
+
+      <li>
+        <strong>Personal Dashboard:</strong>
+        Users can view their profile details and account activity history.
+      </li>
+
+      <li>
+        <strong>Easy Navigation:</strong>
+        A simple and responsive website experience for
+        mobile phones, tablets and computers.
+      </li>
+    </ul>
+
+    <h2>🐄 Our Commitment to Animal Welfare</h2>
+
+    <p>
+      Animal welfare is an important part of a responsible
+      society. Access to reliable information can help people
+      understand available services and find the appropriate
+      authorities for animal-related assistance.
+    </p>
+
+    <p>
+      CG Animal Support aims to make this information easier
+      to discover and use.
+    </p>
+
+    <h2>🔒 Privacy & Account Security</h2>
+
+    <p>
+      Registered users can access their own account profile
+      and activity history through the login system.
+      Passwords are stored using password hashing.
+    </p>
+
+    <h2>📢 Important Disclaimer</h2>
+
+    <p>
+      CG Animal Support is an independent information platform.
+      It is not affiliated with, operated by, or officially
+      endorsed by the Government of Chhattisgarh or any
+      government department.
+    </p>
+
+    <p>
+      We do not directly register government complaints,
+      process applications or provide official emergency
+      response services. For official assistance, users should
+      contact the relevant government department or use
+      its official portal.
+    </p>
+
+    <h2>📍 Our Service Area</h2>
+
+    <p>
+      Our information platform focuses on government services
+      and animal welfare resources relevant to the state
+      of Chhattisgarh, India.
+    </p>
+
+  </div>
+
+</section>
+
+  <section class="section" id="contact">
+
+  <div class="section-heading">
+    <h2>Contact & Information</h2>
+    <p>
+      Important government helplines and department contact
+      information for Chhattisgarh.
+    </p>
+  </div>
+
+  <div class="contact-grid">
+
+    <!-- NIDAAN -->
+    <div class="contact-card">
+      <h3>🏛️ NIDAAN Helpline</h3>
+      <p><strong>Helpline:</strong>
+        <a href="tel:1100">1100</a>
+      </p>
+      <p><strong>WhatsApp:</strong>
+        <a href="https://wa.me/917065051100" target="_blank" rel="noopener">
+          7065051100
+        </a>
+      </p>
+      <p><strong>Email:</strong>
+        <a href="mailto:cgnidaan1100@gmail.com">
+          cgnidaan1100@gmail.com
+        </a>
+      </p>
+      <p><strong>Office:</strong> Urban Administration and Development Department, Atal Nagar, Raipur, Chhattisgarh - 492002</p>
+      <a href="https://nidaan.cg.gov.in/website/" target="_blank" rel="noopener">
+        Official Website →
+      </a>
+    </div>
+
+    <!-- CM HELPLINE -->
+    <div class="contact-card">
+      <h3>📞 CM Helpline</h3>
+      <p><strong>Helpline:</strong>
+        <a href="tel:1076">1076</a>
+      </p>
+      <p><strong>Alternate Number:</strong>
+        <a href="tel:18002333300">1800-233-3300</a>
+      </p>
+      <p><strong>Service:</strong> Public Grievance Helpline</p>
+      <a href="https://cmhelpline.cg.gov.in/Home/" target="_blank" rel="noopener">
+        Official Website →
+      </a>
+    </div>
+
+    <!-- GAU SEVA AAYOG -->
+    <div class="contact-card">
+      <h3>🐄 Gau Seva Aayog</h3>
+      <p><strong>Office Phone:</strong>
+        <a href="tel:07712446112">0771-2446112</a>
+      </p>
+      <p><strong>Email:</strong>
+        <a href="mailto:gsaayog@gmail.com">
+          gsaayog@gmail.com
+        </a>
+      </p>
+      <p><strong>Department:</strong> Chhattisgarh Gau Seva Aayog</p>
+      <a href="https://cgrajyagausevaaayog.com/" target="_blank" rel="noopener">
+        Official Website →
+      </a>
+    </div>
+
+    <!-- ANIMAL HUSBANDRY -->
+    <div class="contact-card">
+      <h3>🐾 Animal Husbandry Department</h3>
+      <p><strong>Phone:</strong>
+        <a href="tel:07712331393">0771-2331393</a>
+      </p>
+      <p><strong>Alternate Phone:</strong>
+        <a href="tel:07712331394">0771-2331394</a>
+      </p>
+      <p><strong>Email:</strong>
+        <a href="mailto:dirvet.cg@nic.in">
+          dirvet.cg@nic.in
+        </a>
+      </p>
+      <p><strong>Additional Email:</strong>
+        <a href="mailto:dvsostat.cg@nic.in">
+          dvsostat.cg@nic.in
+        </a>
+      </p>
+      <p><strong>Office:</strong> Indravati Bhawan, New Raipur</p>
+      <a href="https://agriportal.cg.nic.in/ahd/ahdEn/default.aspx"
+         target="_blank" rel="noopener">
+        Official Website →
+      </a>
+    </div>
+
+    <!-- RAIPUR VETERINARY OFFICE -->
+    <div class="contact-card">
+      <h3>🏥 Raipur Veterinary Office</h3>
+      <p><strong>Office:</strong> Joint Director, Veterinary Services, Raipur</p>
+      <p><strong>Phone:</strong>
+        <a href="tel:07712582342">0771-2582342</a>
+      </p>
+      <p><strong>District:</strong> Raipur, Chhattisgarh</p>
+    </div>
+
+    <!-- CHIPS -->
+    <div class="contact-card">
+      <h3>💻 Chhattisgarh State Helpdesk</h3>
+      <p><strong>Phone:</strong>
+        <a href="tel:07714066133">0771-4066133</a>
+      </p>
+      <p><strong>Alternate Phone:</strong>
+        <a href="tel:07714066277">0771-4066277</a>
+      </p>
+      <p><strong>Email:</strong>
+        <a href="mailto:ceochips@nic.in">
+          ceochips@nic.in
+        </a>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="contact-note">
+    <strong>Important Notice:</strong>
+    Contact details are provided for public information.
+    Please verify phone numbers, email addresses and service
+    availability through the respective official departments
+    before relying on them. Some departmental details are from
+    older published records.
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> CG Animal Support. All Rights Reserved.</p>
+  <p>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+    <a href="/admin.html">Admin</a>
+  </p>
+  <small>Independent public information platform | Chhattisgarh</small>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // Check whether a user is logged in.
+  async function checkLoginStatus() {
+    try {
+      const response = await fetch("/api/me", {
+        credentials: "same-origin"
+      });
+
+      const data = await response.json();
+
+      const loggedIn = response.ok && !!data.user;
+
+      document.getElementById("loginNav").hidden = loggedIn;
+      document.getElementById("dashboardNav").hidden = !loggedIn;
+      document.getElementById("logoutNav").hidden = !loggedIn;
+      document.getElementById("createAccountBtn").hidden = loggedIn;
+
+    } catch (error) {
+      console.log("Could not check login status.");
+    }
+  }
+
+  // Logout only when the Logout button is clicked.
+  document.getElementById("logoutNav").addEventListener("click", async () => {
+    const button = document.getElementById("logoutNav");
+    button.disabled = true;
+
+    try {
+      await fetch("/api/logout", {
+        method: "POST",
+        credentials: "same-origin"
+      });
+    } catch (error) {
+      console.log("Logout request failed.");
+    }
+
+    window.location.href = "/auth.html";
+  });
+
+  // Record service clicks for logged-in users.
+  document.querySelectorAll("[data-service]").forEach(link => {
+    link.addEventListener("click", () => {
+      const service = link.dataset.service;
+
+      fetch("/api/activity", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({ action: service }),
+        keepalive: true
+      }).catch(() => {
+        console.log("Activity could not be recorded.");
+      });
+    });
+  });
+
+  checkLoginStatus();
+</script>
+
+</body>
+</html>
